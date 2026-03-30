@@ -1,0 +1,39 @@
+<table>
+    <thead>
+        <tr>
+            <th colspan="5" align="center">Data User</th>
+        </tr>
+        <tr>
+            <th colspan="5" align="center">
+                Tanggal : {{ $tanggal }}
+            </th>
+        </tr>
+        <tr>
+            <th colspan="5" align="center">
+                Pukul : {{ $jam }}
+            </th>
+        </tr>
+        <tr>
+            <th width="20" align="center">No</th>
+            <th width="20" align="center">Nama</th>
+            <th width="20" align="center">Email</th>
+            <th width="20" align="center">Role</th>
+            <th width="20" align="center">Status Akun</th>
+        </tr>
+    </thead>
+    <tbody>
+            @foreach ($user as $item)
+                <tr>
+                    <td align="center">{{ $loop->iteration }}</td>
+                    <td>{{ $item->nama }}</td>
+                    <td>{{ $item->email }}</td>
+                    <td align="center">{{ $item->role }}</td>
+                    @if ($item->status == 'Aktif')
+                        <td align="center">Aktif</td>
+                        @else
+                        <td align="center">Nonaktif</td>
+                    @endif
+                </tr>
+            @endforeach
+    </tbody>
+</table>
